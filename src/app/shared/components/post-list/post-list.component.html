@@ -1,0 +1,28 @@
+<div class="row" *ngIf="getAllPost.length >0 ; else Nodata">
+    <div class="col-md-4 mb-3" *ngFor="let post of getAllPost; trackBy TrackByFun">
+
+        <div class="card h-100">
+
+            <div class="card-header">
+                {{post.serviceName}}
+            </div>
+
+            <div class="card-body">
+                <p> <strong>provider:</strong>{{post.provider}}</p>
+                <p><strong>price:</strong>{{post.price}}</p>
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                <button mat-mini-fab color="primary" (click)="onEditpost(post)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-mini-fab color="warn" (click)="onRemovepost(post.serviceId)">
+                    <mat-icon>delete </mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #Nodata>
+    <p class=" alert alert-info">No data...!!!</p>
+</ng-template>
